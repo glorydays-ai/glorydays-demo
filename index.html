@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JKD5YLLL4V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JKD5YLLL4V');
+</script>
 <script>
   if (window.location.protocol === 'file:') {
     window.location.replace('http://localhost:8080/GloryDays_Private_Demo.html');
@@ -10607,7 +10615,10 @@
 <script>
 (function() {
   // Set your access password here
-  var PASS = "GloryDays2026!";
+  var PASSWORDS = {
+    "GloryDays2026!": "general",
+    "GloryDays2027!": "irongates"
+  };
 
   // Check session so user doesn't re-enter on refresh
   if (sessionStorage.getItem('gd_auth') === '1') {
@@ -10619,8 +10630,11 @@
     var input = document.getElementById('pw-input');
     var err   = document.getElementById('pw-err');
     input.classList.remove('pw-error');
-    if (input.value === PASS) {
+    if (PASSWORDS.hasOwnProperty(input.value)) {
+      var label = PASSWORDS[input.value];
       sessionStorage.setItem('gd_auth', '1');
+      sessionStorage.setItem('gd_auth_label', label);
+      if (window.gtag) { gtag('event', 'demo_unlock', { 'password_label': label }); }
       document.getElementById('pw-gate').classList.add('hidden');
       document.getElementById('pw-main').style.display = 'block';
     } else {
