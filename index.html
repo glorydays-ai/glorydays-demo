@@ -25,7 +25,7 @@
     body { font-family:'Segoe UI',Arial,sans-serif; background:#0d1117; color:#fff; }
 
     /* NAV */
-    nav { display:flex; align-items:center; justify-content:space-between; padding:0 24px; height:64px; background:#0d1117; border-bottom:1px solid #1e2535; position:sticky; top:0; z-index:100; gap:16px; }
+    nav { display:flex; align-items:center; justify-content:space-between; padding:12px 24px; min-height:64px; height:auto; flex-wrap:wrap; row-gap:10px; background:#0d1117; border-bottom:1px solid #1e2535; position:sticky; top:0; z-index:100; gap:16px; }
     .nav-logo { display:flex; align-items:center; text-decoration:none; flex-shrink:0; height:64px; overflow:hidden; }
       .nav-logo img { display:block; height:26px; width:auto; margin:auto 0; filter:hue-rotate(185deg) saturate(1.9) brightness(1.15); }
     .nav-logo svg { width:26px; height:26px; }
@@ -7155,6 +7155,10 @@
 
     var detBar = document.getElementById('pm-detection-bar');
     var scanLine = document.getElementById('pm-scan-line');
+    // Reset any leftover state from a previous clip's preview so its player
+    // name/jersey/clip list can't flash on screen before this clip's own
+    // phase-4 timer (4.5s) overwrites it (fixed Dec 19, 2026).
+    if (detBar) { detBar.innerHTML = ''; detBar.classList.remove('show'); }
     function setHud(txt, color) {
       if (hudEl) { hudEl.textContent = txt; if (color) hudEl.style.color = color; }
     }
