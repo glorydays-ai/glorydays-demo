@@ -10638,7 +10638,7 @@
       var label = PASSWORDS[input.value];
       sessionStorage.setItem('gd_auth', '1');
       sessionStorage.setItem('gd_auth_label', label);
-      if (window.gtag) { gtag('event', 'demo_unlock', { 'password_label': label }); }
+      if (window.gtag) { gtag('event', 'demo_unlock', { 'password_label': label, 'page': 'main_demo' }); }
       document.getElementById('pw-gate').classList.add('hidden');
       document.getElementById('pw-main').style.display = 'block';
     } else {
