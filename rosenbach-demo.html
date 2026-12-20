@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JKD5YLLL4V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JKD5YLLL4V');
+</script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>GloryDays AI Demo — Timm Rosenbach (Confidential)</title>
@@ -872,15 +880,21 @@
 <!-- ══ SCRIPTS ════════════════════════════════════════════════════════ -->
 <script>
 (function() {
-  var PASS = 'GloryDays2026!';
+  var PASSWORDS = {
+    'GloryDays2026!': 'general',
+    'GloryDays2027!': 'irongates'
+  };
   if (sessionStorage.getItem('gd_auth') === '1') {
     document.getElementById('pw-gate').classList.add('hidden');
     document.getElementById('demo-main').classList.add('visible');
   }
   window.checkPW = function() {
     var val = document.getElementById('pw-input').value.trim();
-    if (val === PASS) {
+    if (PASSWORDS.hasOwnProperty(val)) {
+      var label = PASSWORDS[val];
       sessionStorage.setItem('gd_auth', '1');
+      sessionStorage.setItem('gd_auth_label', label);
+      if (window.gtag) { gtag('event', 'demo_unlock', { 'password_label': label, 'page': 'investor_demo' }); }
       document.getElementById('pw-gate').classList.add('hidden');
       document.getElementById('demo-main').classList.add('visible');
     } else {
