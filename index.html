@@ -6789,11 +6789,17 @@
   });
   // Seed initial history state so the very first back goes to home, not off-site
   history.replaceState({view:'page', page:'home'}, '', location.href);
-  // If page was loaded with a hash, activate that page
-  (function() {
+  // If page was loaded with a hash, activate that page.
+  // Deferred to DOMContentLoaded: the page panels (e.g. #locker) are defined
+  // further down the document and don't exist yet at this point in the parse,
+  // so calling showPage() here used to silently no-op and leave the page
+  // blank (fixed Dec 20, 2026). Also corrected 'platform' to the real
+  // page id 'platform-page' (the Platform nav button already used the
+  // right id; this whitelist entry never matched it).
+  document.addEventListener('DOMContentLoaded', function() {
     var h = window.location.hash.replace('#','');
-    if (h && ['locker','partners','platform','gd-tv','find-me'].indexOf(h) !== -1) showPage(h, true);
-  })();
+    if (h && ['locker','partners','platform-page','gd-tv','find-me'].indexOf(h) !== -1) showPage(h, true);
+  });
 
   function showTab(school, tabName) {
     // Dynamically discover and hide all panels/tabs for this school
