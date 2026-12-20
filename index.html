@@ -574,10 +574,11 @@
       #pm-video-iframe.active { display:block; }
       .pm-bounding-box {
         display:none; position:absolute;
-        border:none; border-radius:50%;
+        border:2px solid rgba(184,146,60,0.85); border-radius:10px;
+        box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 0 16px 4px rgba(58,144,104,0.55);
         background: radial-gradient(ellipse at center,
-          rgba(58,144,104,0.40) 0%,
-          rgba(58,144,104,0.20) 45%,
+          rgba(58,144,104,0.28) 0%,
+          rgba(58,144,104,0.14) 45%,
           rgba(58,144,104,0) 72%);
         animation:bb-pulse 1.8s ease-in-out infinite;
         transition: top 0.7s ease-in-out, left 0.7s ease-in-out,
@@ -8004,6 +8005,10 @@
       <div class="pm-scan-line" id="pm-scan-line"></div>
       <div class="pm-detection-bar" id="pm-detection-bar"></div>
       <div class="pm-bounding-box" id="pm-bounding-box">
+        <div class="pm-bb-corner tl"></div>
+        <div class="pm-bb-corner tr"></div>
+        <div class="pm-bb-corner bl"></div>
+        <div class="pm-bb-corner br"></div>
         <div class="pm-bb-label" id="pm-bb-label" style="position:absolute;top:-22px;left:0;background:#3A9068;color:#001a0a;font-size:0.6rem;font-weight:800;padding:2px 7px;border-radius:4px 4px 0 0;white-space:nowrap;">#12</div>
       </div>
     </div>
